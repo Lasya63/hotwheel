@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JERRY Drift Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="loader">
+        <div class="loader-text">Igniting Engine... <span id="progress">0%</span></div>
+    </div>
+
+    <div class="scroll-container">
+        <div class="canvas-container">
+            <canvas id="hero-lightpass"></canvas>
+            <div class="overlay">
+                <h1 class="logo">JERRY</h1>
+                <p class="subtitle">R32 Drift</p>
+                <div class="scroll-indicator">
+                    <span>Scroll to Drive</span>
+                    <div class="mouse"></div>
+                </div>
+            </div>
+            <div class="end-popup" id="endPopup" onclick="startTransition()" style="cursor: pointer;">
+                <h2>WANNA RIDE ME BACK?</h2>
+            </div>
+            <div id="ferrari-transition" class="ferrari-transition"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

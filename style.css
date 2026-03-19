@@ -1,0 +1,195 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Helvetica Neue', sans-serif;
+}
+
+body {
+    background: #000;
+    color: #fff;
+    overflow-x: hidden;
+    /* Hide scrollbar for cleaner look */
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+}
+body::-webkit-scrollbar {
+    display: none;
+}
+
+.loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #050505;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease-out;
+}
+
+.loader-text {
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.scroll-container {
+    height: 600vh; /* Scroll length determines animation length */
+}
+
+.canvas-container {
+    position: sticky;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    background: radial-gradient(circle, transparent 30%, rgba(0,0,0,0.85) 100%);
+    mix-blend-mode: normal;
+    z-index: 10;
+}
+
+.overlay h1 {
+    font-size: clamp(4rem, 10vw, 10rem);
+    font-weight: 900;
+    letter-spacing: 15px;
+    text-shadow: 0 10px 40px rgba(0,0,0,0.9);
+    opacity: 0.9;
+    transform: translateY(-20px);
+}
+
+.overlay .subtitle {
+    font-size: clamp(1rem, 2vw, 2rem);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    margin-top: -10px;
+    opacity: 0.8;
+    text-shadow: 0 5px 20px rgba(0,0,0,0.9);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    opacity: 0.8;
+}
+
+.scroll-indicator span {
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.mouse {
+    width: 26px;
+    height: 42px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+    position: relative;
+}
+
+.mouse::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    animation: scrollAnimation 1.5s infinite;
+}
+
+@keyframes scrollAnimation {
+    0% { transform: translate(-50%, 0); opacity: 1; }
+    100% { transform: translate(-50%, 15px); opacity: 0; }
+}
+
+.end-popup {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    background: transparent;
+    padding: 20px 40px;
+    border: none;
+    opacity: 0;
+    pointer-events: auto; /* changed from none to allow click */
+    z-index: 20;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    text-align: center;
+    cursor: pointer;
+}
+
+.end-popup:hover h2 {
+    color: #ff3333; /* subtle hint */
+    transform: scale(1.05);
+    transition: all 0.2s ease;
+}
+
+.end-popup h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: #fff;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-weight: 900;
+    margin: 0;
+    text-shadow: 0 5px 20px rgba(0,0,0,0.9);
+    transition: all 0.2s ease;
+}
+
+.ferrari-transition {
+    position: fixed;
+    top: -100vh;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: url('actual/ezgif-frame-001.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: 50;
+    opacity: 1;
+    transform: translateY(0);
+    /* Fast drop, slow settle */
+    transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease, filter 0.6s ease;
+    pointer-events: none;
+    filter: blur(0px);
+}
+
+.ferrari-transition.drop {
+    transform: translateY(100vh);
+}
+
+.ferrari-transition.dissolve {
+    opacity: 0;
+    filter: blur(8px);
+}
